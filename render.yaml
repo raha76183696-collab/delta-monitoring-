@@ -1,0 +1,36 @@
+services:
+  - type: worker
+    name: delta-auto-monitor
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python delta_monitor.py
+    autoDeploy: true
+    envVars:
+      - key: DELTA_API_KEY
+        sync: false
+      - key: DELTA_API_SECRET
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: DELTA_BASE_URL
+        value: https://api.india.delta.exchange
+      - key: DRY_RUN
+        value: "true"
+      - key: POLL_SECONDS
+        value: "15"
+      - key: REQUEST_TIMEOUT_SECONDS
+        value: "20"
+      - key: TELEGRAM_POLL_SECONDS
+        value: "3"
+      - key: API_ERROR_BACKOFF_SECONDS
+        value: "300"
+      - key: TELEGRAM_ERROR_BACKOFF_SECONDS
+        value: "300"
+      - key: SHOW_EGRESS_IP
+        value: "true"
+      - key: EGRESS_IP_URL
+        value: https://api.ipify.org
+      - key: LOG_LEVEL
+        value: INFO
