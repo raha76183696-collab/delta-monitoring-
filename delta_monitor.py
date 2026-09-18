@@ -11,6 +11,12 @@ This version adds:
 - optional public egress-IP logging to help configure Delta API IP allowlists;
 - graceful shutdown and resilient Telegram polling.
 """
+import requests
+try:
+    ip = requests.get('https://api.ipify.org').text
+    print(f"CURRENT OUTBOUND IP: {ip}")
+except Exception as e:
+    print(f"IP fetch error: {e}")
 import asyncio
 import hashlib
 import hmac
